@@ -34,7 +34,9 @@
   /* blokken */
   section.block { padding:96px 0; }
   section.tint { background:var(--soft); }
-  .block h2 { font-size:clamp(32px, 4.4vw, 56px); font-weight:900; }
+  .tag { display:inline-block; background:var(--blue); color:#fff; font-size:15px; font-weight:600; line-height:1; padding:7px 11px 8px; border-radius:4px; }
+  .idea .tag { background:var(--glow); color:var(--night); }
+  .block h2 { margin-top:18px; font-size:clamp(32px, 4.4vw, 56px); font-weight:900; }
   .block h2 + p { margin-top:22px; font-size:clamp(18px, 1.7vw, 21px); }
   .block p + p { margin-top:16px; }
   .cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; margin-top:48px; }
@@ -47,7 +49,7 @@
   .idea { background:var(--night); color:#fff; padding:112px 0; position:relative; overflow:hidden; }
   .idea::before { content:""; position:absolute; inset:0; background:radial-gradient(50% 60% at 20% 50%, rgba(233,181,107,.22), transparent 70%); }
   .idea .wrap { position:relative; }
-  .idea blockquote { font-size:clamp(34px, 5.4vw, 76px); font-weight:900; letter-spacing:-.04em; line-height:1.02; max-width:16ch; }
+  .idea blockquote { margin-top:22px; font-size:clamp(34px, 5.4vw, 76px); font-weight:900; letter-spacing:-.04em; line-height:1.02; max-width:16ch; }
   .idea p { margin-top:28px; color:rgba(255,255,255,.86); font-size:clamp(18px, 1.7vw, 21px); }
 
   /* voorbeelden */
@@ -100,7 +102,9 @@
 </header>
 
 <section class="block">
-  <div class="wrap">    <h2>Een vliegtuig met de naam van een schilderij</h2>
+  <div class="wrap">
+    <span class="tag">De aanleiding</span>
+    <h2>Een vliegtuig met de naam van een schilderij</h2>
     <p>In juni 2026 maakte KLM bekend dat de eerste Airbus A350 De Nachtwacht heet. Elk volgend toestel in deze vloot krijgt de naam van een bekend Nederlands kunstwerk. Dat is een mooie traditie, en ook een kans. Een naam op een romp zie je alleen op het platform. Een verhaal bij die naam kun je overal vertellen.</p>
     <div class="cols">
       <div class="col">
@@ -120,7 +124,9 @@
 </section>
 
 <section class="block tint">
-  <div class="wrap">    <h2>De Nachtwacht is geen portret van één held</h2>
+  <div class="wrap">
+    <span class="tag">Het inzicht</span>
+    <h2>De Nachtwacht is geen portret van één held</h2>
     <p>Rembrandt schilderde een groep mensen die samen de wacht houdt over hun stad. Een nachtvlucht werkt net zo. Je doet je ogen dicht boven de oceaan, en ondertussen letten tientallen mensen op: in de cockpit, in de cabine, in de hangar en op de grond op Schiphol.</p>
     <p>De meeste reizigers zien daar een paar gezichten van. De rest blijft buiten beeld. Juist daar zit het verhaal.</p>
   </div>
@@ -133,7 +139,9 @@
 </section>
 
 <section class="block">
-  <div class="wrap">    <h2>Hoe het eruitziet en hoe het klinkt</h2>
+  <div class="wrap">
+    <span class="tag">De creatieve richting</span>
+    <h2>Hoe het eruitziet en hoe het klinkt</h2>
     <div class="cols">
       <div class="col">
         <h3>Beeld</h3>
@@ -159,7 +167,9 @@
 </section>
 
 <section class="block tint">
-  <div class="wrap">    <h2>Eén idee, voor reizigers en voor collega's</h2>
+  <div class="wrap">
+    <span class="tag">De uitwerking</span>
+    <h2>Eén idee, voor reizigers en voor collega's</h2>
     <div class="cols two">
       <div class="col">
         <h3>Film</h3>
@@ -182,7 +192,9 @@
 </section>
 
 <section class="block">
-  <div class="wrap">    <h2>Het past bij KLM, en het kan blijven groeien</h2>
+  <div class="wrap">
+    <span class="tag">Waarom dit werkt</span>
+    <h2>Het past bij KLM, en het kan blijven groeien</h2>
     <div class="cols">
       <div class="col">
         <h3>Het begint bij iets wat er al is</h3>
@@ -201,7 +213,9 @@
 </section>
 
 <section class="block tint">
-  <div class="wrap">    <h2>Waarmee makers aan de slag kunnen</h2>
+  <div class="wrap">
+    <span class="tag">De briefing</span>
+    <h2>Waarmee makers aan de slag kunnen</h2>
     <p>Zo zou ik dit idee overdragen aan de KLM Brand Studio of aan een bureau.</p>
     <dl class="brief">
       <div><dt>Doel</dt><dd>De naam De Nachtwacht betekenis geven en laten zien wie er bij KLM voor de reiziger klaarstaan. Het moet de trots van collega's vergroten en de waardering van reizigers.</dd></div>
