@@ -27,19 +27,14 @@
       radial-gradient(60% 70% at 72% 38%, rgba(233,181,107,.30), rgba(233,181,107,.08) 42%, transparent 70%),
       linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
     color:#fff; padding:96px 0 104px; }
-  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.72); }
-  .eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); }
-  .hero h1 { color:#fff; margin-top:24px; font-size:clamp(52px, 9vw, 128px); font-weight:900; letter-spacing:-.045em; line-height:.95; }
-  .rule { width:64px; height:4px; border-radius:2px; background:var(--blue); margin:32px 0; }
-  .lead { font-size:clamp(19px, 2vw, 23px); line-height:1.5; max-width:56ch; color:rgba(255,255,255,.9); }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:32px; }
-  .chips span { font-size:14px; padding:6px 14px; border-radius:100px; background:rgba(255,255,255,.1); color:#fff; }
+  .by { font-size:17px; color:rgba(255,255,255,.72); }
+  .hero h1 { color:#fff; margin-top:14px; font-size:clamp(52px, 9vw, 128px); font-weight:900; letter-spacing:-.045em; line-height:.95; }
+  .lead { margin-top:32px; font-size:clamp(19px, 2vw, 23px); line-height:1.5; max-width:56ch; color:rgba(255,255,255,.9); }
 
   /* blokken */
   section.block { padding:96px 0; }
   section.tint { background:var(--soft); }
-  .kicker { font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue-deep); }
-  .block h2 { margin-top:12px; font-size:clamp(32px, 4.4vw, 56px); font-weight:900; }
+  .block h2 { font-size:clamp(32px, 4.4vw, 56px); font-weight:900; }
   .block h2 + p { margin-top:22px; font-size:clamp(18px, 1.7vw, 21px); }
   .block p + p { margin-top:16px; }
   .cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; margin-top:48px; }
@@ -52,8 +47,7 @@
   .idea { background:var(--night); color:#fff; padding:112px 0; position:relative; overflow:hidden; }
   .idea::before { content:""; position:absolute; inset:0; background:radial-gradient(50% 60% at 20% 50%, rgba(233,181,107,.22), transparent 70%); }
   .idea .wrap { position:relative; }
-  .idea .kicker { color:var(--glow); }
-  .idea blockquote { margin-top:20px; font-size:clamp(34px, 5.4vw, 76px); font-weight:900; letter-spacing:-.04em; line-height:1.02; max-width:16ch; }
+  .idea blockquote { font-size:clamp(34px, 5.4vw, 76px); font-weight:900; letter-spacing:-.04em; line-height:1.02; max-width:16ch; }
   .idea p { margin-top:28px; color:rgba(255,255,255,.86); font-size:clamp(18px, 1.7vw, 21px); }
 
   /* voorbeelden */
@@ -62,7 +56,6 @@
     background:radial-gradient(70% 55% at 60% 30%, rgba(233,181,107,.42), rgba(233,181,107,.08) 55%, transparent 75%), linear-gradient(180deg, #0a1222, #050912); }
   .poster:nth-child(2) { background:radial-gradient(60% 50% at 30% 35%, rgba(233,181,107,.4), rgba(233,181,107,.08) 55%, transparent 75%), linear-gradient(180deg, #0a1222, #050912); }
   .poster:nth-child(3) { background:radial-gradient(75% 45% at 50% 22%, rgba(233,181,107,.38), rgba(233,181,107,.08) 55%, transparent 75%), linear-gradient(180deg, #0a1222, #050912); }
-  .poster::after { content:""; position:absolute; left:28px; top:28px; width:36px; height:4px; border-radius:2px; background:var(--blue); }
   .poster strong { font-size:clamp(22px, 2.3vw, 30px); font-weight:900; letter-spacing:-.03em; line-height:1.08; }
   .poster small { margin-top:12px; font-size:13.5px; color:rgba(255,255,255,.7); line-height:1.45; }
   .cap { margin-top:16px; font-size:14px; color:var(--muted); }
@@ -100,18 +93,14 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Een idee voor KLM · Hielke Boersma</span>
-    <h1>Onze Nachtwacht.</h1>
-    <div class="rule"></div>
+    <p class="by">Een idee voor KLM, door Hielke Boersma</p>
+    <h1>Onze Nachtwacht</h1>
     <p class="lead">KLM heeft zijn eerste Airbus A350 vernoemd naar De Nachtwacht van Rembrandt. Dit is een idee om van die naam een verhaal te maken: over de mensen van KLM die 's nachts de wacht houden, terwijl de passagier slaapt.</p>
-    <div class="chips"><span>Merkconcept</span><span>Extern en intern</span><span>Film, portretten en social</span></div>
   </div>
 </header>
 
 <section class="block">
-  <div class="wrap">
-    <span class="kicker">De aanleiding</span>
-    <h2>Een vliegtuig met de naam van een schilderij.</h2>
+  <div class="wrap">    <h2>Een vliegtuig met de naam van een schilderij</h2>
     <p>In juni 2026 maakte KLM bekend dat de eerste Airbus A350 De Nachtwacht heet. Elk volgend toestel in deze vloot krijgt de naam van een bekend Nederlands kunstwerk. Dat is een mooie traditie, en ook een kans. Een naam op een romp zie je alleen op het platform. Een verhaal bij die naam kun je overal vertellen.</p>
     <div class="cols">
       <div class="col">
@@ -131,26 +120,20 @@
 </section>
 
 <section class="block tint">
-  <div class="wrap">
-    <span class="kicker">Het inzicht</span>
-    <h2>De Nachtwacht is geen portret van één held.</h2>
+  <div class="wrap">    <h2>De Nachtwacht is geen portret van één held</h2>
     <p>Rembrandt schilderde een groep mensen die samen de wacht houdt over hun stad. Een nachtvlucht werkt net zo. Je doet je ogen dicht boven de oceaan, en ondertussen letten tientallen mensen op: in de cockpit, in de cabine, in de hangar en op de grond op Schiphol.</p>
     <p>De meeste reizigers zien daar een paar gezichten van. De rest blijft buiten beeld. Juist daar zit het verhaal.</p>
   </div>
 </section>
 
 <section class="idea">
-  <div class="wrap">
-    <span class="kicker">Het idee</span>
-    <blockquote>Jij slaapt. Wij houden de wacht.</blockquote>
+  <div class="wrap">    <blockquote>Jij slaapt. Wij houden de wacht.</blockquote>
     <p>Onze Nachtwacht is een reeks groepsportretten van de mensen die samen één nachtvlucht mogelijk maken. Echte collega's, geen acteurs, gefotografeerd in het licht van Rembrandt. Het meesterwerk is niet het vliegtuig, maar de groep mensen die erop past.</p>
   </div>
 </section>
 
 <section class="block">
-  <div class="wrap">
-    <span class="kicker">De creatieve richting</span>
-    <h2>Hoe het eruitziet en hoe het klinkt.</h2>
+  <div class="wrap">    <h2>Hoe het eruitziet en hoe het klinkt</h2>
     <div class="cols">
       <div class="col">
         <h3>Beeld</h3>
@@ -176,9 +159,7 @@
 </section>
 
 <section class="block tint">
-  <div class="wrap">
-    <span class="kicker">De uitwerking</span>
-    <h2>Eén idee, voor reizigers en voor collega's.</h2>
+  <div class="wrap">    <h2>Eén idee, voor reizigers en voor collega's</h2>
     <div class="cols two">
       <div class="col">
         <h3>Film</h3>
@@ -201,9 +182,7 @@
 </section>
 
 <section class="block">
-  <div class="wrap">
-    <span class="kicker">Waarom dit werkt</span>
-    <h2>Het past bij KLM, en het kan blijven groeien.</h2>
+  <div class="wrap">    <h2>Het past bij KLM, en het kan blijven groeien</h2>
     <div class="cols">
       <div class="col">
         <h3>Het begint bij iets wat er al is</h3>
@@ -222,9 +201,7 @@
 </section>
 
 <section class="block tint">
-  <div class="wrap">
-    <span class="kicker">De briefing</span>
-    <h2>Waarmee makers aan de slag kunnen.</h2>
+  <div class="wrap">    <h2>Waarmee makers aan de slag kunnen</h2>
     <p>Zo zou ik dit idee overdragen aan de KLM Brand Studio of aan een bureau.</p>
     <dl class="brief">
       <div><dt>Doel</dt><dd>De naam De Nachtwacht betekenis geven en laten zien wie er bij KLM voor de reiziger klaarstaan. Het moet de trots van collega's vergroten en de waardering van reizigers.</dd></div>
