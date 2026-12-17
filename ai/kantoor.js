@@ -293,7 +293,7 @@ function simEvent(){const t=Date.now(),idle=KEYS.filter(k=>!sim.t[k]&&C[k].mode=
  if(r<.8&&busy.length&&founder!=='away'){const k=rnd(busy);sim.t[k]={k:'vraag',back:sim.t[k],end:t+24000};return simPush()}
  simWander(idle)}
 function simTick(){if(!sim||demo||document.hidden||!visible)return;const t=Date.now();let ch=false;
- Object.keys(sim.t).forEach(k=>{const o=sim.t[k];if(t<o.end)return;ch=true;if(o.k==='vraag')sim.t[k]={...o.back,end:t+4e4+Math.random()*5e4};else delete sim.t[k]});
+ Object.keys(sim.t).forEach(k=>{const o=sim.t[k];if(t<o.end)return;ch=true;if(o.k==='vraag')sim.t[k]={...o.back,end:t+4e4+Math.random()*5e4};else{(done[k]=done[k]||[]).unshift([Math.floor(t/1000),o.k]);delete sim.t[k]}});
  if(ch)simPush();
  if(t>sim.next){sim.next=t+38000+Math.random()*20000;simEvent()}}
 function simStart(){if(sim)return;const t=Date.now();sim={t:{},next:t+12000};
@@ -357,8 +357,19 @@ const dayFmt=new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',year:'
  dateFmt=new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'short',day:'numeric',month:'short'});
 function when(t){const d=new Date(t*1000),today=dayFmt.format(new Date()),yest=dayFmt.format(new Date(Date.now()-864e5)),x=dayFmt.format(d);
  return(x===today?'vandaag':x===yest?'gisteren':dateFmt.format(d))+' '+timeFmt.format(d)}
+/* laatste taken: elke dag een nieuwe, vaste reeks per collega (voor elke bezoeker gelijk), aangevuld met wat er echt of in de simulatie is afgerond */
+const done={};
+function seed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+ return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,h|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function dayHist(k){if(!SOLO[k])return[];const{d,m}=nl(),now=Math.floor(Date.now()/1000),mid=Math.floor(now/60)*60-m*60,out=[];
+ for(let n=0;n<7&&out.length<3;n++){const m0=mid-n*86400,wd=(d-n+7)%7,werk=wd>=1&&wd<=5,r=seed(k+dayFmt.format(new Date((m0+43200)*1000))),day=[];
+  if(k==='sam'&&werk)day.push([478,'leads'],[733,'leads'],[846,'followup'],[913,'leads'],wd===5?[966,'week']:[996,'dag']);
+  else if(k==='rosa'){if(wd>=1&&wd<=4)day.push([560+Math.floor(r()*70),'radio'])}
+  else{const c=werk?1+Math.floor(r()*3):r()<.5?1:0;for(let i=0;i<c;i++)day.push([520+Math.floor(r()*520),SOLO[k][Math.floor(r()*SOLO[k].length)]])}
+  day.forEach(([mm,x])=>{const t=m0+mm*60+Math.floor(r()*60);if(t<now-120)out.push([t,x])})}
+ return out}
 function showCard(k,scroll){const c=C[k];if(!c)return;cardKey=k;const me=k==='hielke';
- const h=(hist[k]||[]).filter(e=>LABEL[k]&&LABEL[k][e[1]]).slice(0,3);
+ const h=[...(done[k]||[]),...(hist[k]||[]),...dayHist(k)].filter(e=>LABEL[k]&&LABEL[k][e[1]]).sort((x,y)=>y[0]-x[0]).slice(0,3);
  card.innerHTML=`<button type="button" class="k-x" aria-label="Sluiten">×</button>
  <div class="k-ch"><span class="tw">${me?'<svg viewBox="0 6 100 100">'+HIELKE.replace('class="lid"','class="lid" opacity="0"')+'</svg>':avatar(k)}</span><span><b>${T[k].name}</b><em>${ROLE[k]}</em></span></div>
  <p>${DESC[k]}</p>
