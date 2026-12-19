@@ -8,7 +8,11 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thuis">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:wght@400&display=swap" rel="stylesheet">
 <style id="slot-css">
@@ -17,7 +21,7 @@
   .slot h1 { font: 400 40px/1.05 "Instrument Serif", Georgia, serif; margin: 0; }
   .slot p { margin: 0; color: #5b6164; }
   .slot label { display: grid; gap: 6px; font-weight: 600; }
-  .slot input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #cfd8db; }
+  .slot input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #cfd8db; }
   .slot input:focus-visible, .slot button:focus-visible { outline: 3px solid #1b6e66; outline-offset: 2px; }
   .slot button { font: inherit; font-weight: 600; padding: 12px 18px; border: 0; border-radius: 999px; background: #1f201d; color: #fff; cursor: pointer; }
   .slot button:disabled { opacity: .6; cursor: default; }
@@ -38,12 +42,14 @@
   const K = 'kw101.sleutel', form = document.getElementById('slot'), fout = document.getElementById('slot-fout'), knop = form.querySelector('button');
   const b64 = (u) => btoa(String.fromCharCode(...u)), unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   let bestand;
-  const haal = async () => bestand || (bestand = new Uint8Array(await (await fetch('app.enc', { cache: 'no-cache' })).arrayBuffer()));
+  const haal = async () => { if (bestand) return bestand; const r = await fetch('app.enc', { cache: 'no-cache' }); if (!r.ok) throw new TypeError('netwerk'); return (bestand = new Uint8Array(await r.arrayBuffer())); };
   const open = async (ruw) => { const b = await haal(), sleutel = await crypto.subtle.importKey('raw', ruw, 'AES-GCM', false, ['decrypt']);
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, sleutel, b.slice(28)))); };
   const start = (app) => { document.title = app.titel; document.getElementById('slot-css').textContent = app.css; document.body.className = ''; document.body.innerHTML = app.body;
     for (const code of app.scripts) { const s = document.createElement('script'); s.textContent = code; document.body.appendChild(s); } };
-  try { const bewaard = localStorage.getItem(K); if (bewaard) return start(await open(unb64(bewaard))); } catch { localStorage.removeItem(K); }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  const bewaard = localStorage.getItem(K);
+  if (bewaard) { try { return start(await open(unb64(bewaard))); } catch (err) { if (err instanceof TypeError) fout.textContent = 'Geen verbinding. Vul het wachtwoord in of probeer het later opnieuw.'; else localStorage.removeItem(K); } }
   form.addEventListener('submit', async (e) => { e.preventDefault(); knop.disabled = true; fout.textContent = '';
     try { const b = await haal(), basis = await crypto.subtle.importKey('raw', new TextEncoder().encode(form.ww.value.trim()), 'PBKDF2', false, ['deriveBits']);
       const ruw = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b.slice(0, 16), iterations: 600000, hash: 'SHA-256' }, basis, 256));
