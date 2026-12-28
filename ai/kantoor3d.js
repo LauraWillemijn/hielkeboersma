@@ -476,18 +476,20 @@ function simWander(idle){const pool=idle.filter(k=>k!=='otto'&&k!=='wes');if(!po
  walk(c,rnd(WANDER),()=>{c.pose='stand';hold(c)});c.q.push({wait:8000},{fn:()=>{if(c.mode==='idle')goIdle(c)}});kick()}
 function simEvent(){const t=Date.now(),idle=KEYS.filter(k=>!sim.t[k]&&C[k].mode==='idle'&&!C[k].q.length),busy=Object.keys(sim.t).filter(k=>sim.t[k].k!=='vraag'&&C[k].pose==='desk');
  const r=Math.random(),fl=founder!=='away';
- if(brk==='borrel'||(brk==='lunch'&&Math.random()<.6))return simWander(idle);
- if(r<.36&&idle.length&&busy.length<7){const k=rnd(idle);sim.t[k]={k:rnd(SOLO[k]),end:t+7e4+Math.random()*9e4};return simPush({fly:fl})}
- if(r<.6&&busy.length<6){const ok=TEAMS.filter(m=>Object.keys(m).every(k=>idle.includes(k)));if(ok.length){const m=rnd(ok),g='s'+t;
-  Object.keys(m).forEach(k=>sim.t[k]={k:m[k],grp:g,end:t+9e4+Math.random()*8e4});return simPush({fly:fl,meet:true})}}
+ if(brk==='borrel'||(brk==='lunch'&&Math.random()<.3))return simWander(idle);
+ /* er wordt vooral gewerkt: wie klaar is, pakt snel weer iets op */
+ const cap=brk==='lunch'?7:11;
+ if((r<.3||idle.length>12-cap)&&idle.length&&busy.length<cap){const k=rnd(idle);sim.t[k]={k:rnd(SOLO[k]),end:t+1.5e5+Math.random()*2.4e5};return simPush({fly:fl})}
+ if(r<.5&&busy.length<cap-1){const ok=TEAMS.filter(m=>Object.keys(m).every(k=>idle.includes(k)));if(ok.length){const m=rnd(ok),g='s'+t;
+  Object.keys(m).forEach(k=>sim.t[k]={k:m[k],grp:g,end:t+1.5e5+Math.random()*1.8e5});return simPush({fly:fl,meet:true})}}
  if(r<.8&&busy.length&&founder!=='away'){const k=rnd(busy);sim.t[k]={k:'vraag',back:sim.t[k],end:t+24000};return simPush()}
  simWander(idle)}
 function simTick(){if(!sim||demo||document.hidden||!visible)return;const t=Date.now();let ch=false;
  Object.keys(sim.t).forEach(k=>{const o=sim.t[k];if(t<o.end)return;ch=true;if(o.k==='vraag')sim.t[k]={...o.back,end:t+4e4+Math.random()*5e4};else{(done[k]=done[k]||[]).unshift([Math.floor(t/1000),o.k]);delete sim.t[k]}});
  if(ch)simPush();
- if(t>sim.next){sim.next=t+34000+Math.random()*18000;simEvent()}}
+ if(t>sim.next){sim.next=t+30000+Math.random()*16000;simEvent()}}
 function simStart(){if(sim)return;const t=Date.now();sim={t:{},next:t+26000};
- KEYS.slice().sort(()=>Math.random()-.5).slice(0,brk==='borrel'?0:brk==='lunch'?2:7).forEach(k=>sim.t[k]={k:rnd(SOLO[k]),end:t+4e4+Math.random()*1e5});sim.timer=setInterval(simTick,4000)}
+ KEYS.slice().sort(()=>Math.random()-.5).slice(0,brk==='borrel'?0:brk==='lunch'?6:10).forEach(k=>sim.t[k]={k:rnd(SOLO[k]),end:t+9e4+Math.random()*2.4e5});sim.timer=setInterval(simTick,4000)}
 function simStop(){if(!sim)return;clearInterval(sim.timer);sim=null}
 
 /* ---------- live feed ---------- */
