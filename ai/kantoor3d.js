@@ -154,6 +154,11 @@ plant(.6,.6,1.25);plant(13.65,3.75);plant(3.6,6.3,1.1);plant(9.6,.5,1.1);plant(4
 
 /* overlegtafel, flip-over, dressoir */
 mesh(cyl(.8,.8,.06,40),M('#f3ead9',{roughness:.45}),2.2,.74,2.2);mesh(cyl(.08,.08,.72,14),M('#22304b'),2.2,.36,2.2);mesh(cyl(.38,.42,.04,24),M('#22304b'),2.2,.02,2.2);
+/* stoelen rond de vergadertafel, op de schuine hoeken zodat wie komt overleggen ertussen kan staan */
+[.785,2.356,3.927,5.498].forEach(a=>{const g=new THREE.Group(),x=2.2+Math.sin(a)*1.08,z=2.2+Math.cos(a)*1.08;g.position.set(x,0,z);g.rotation.y=Math.atan2(2.2-x,2.2-z);scene.add(g);
+ B(.46,.07,.44,'#e9dfcf',0,.46,0,g,{roughness:.8});const b=B(.44,.4,.07,'#e9dfcf',0,.8,-.21,g,{roughness:.8});b.rotation.x=-.12;
+ [[-.19,-.18],[.19,-.18],[-.19,.18],[.19,.18]].forEach(([lx,lz])=>mesh(cyl(.02,.016,.44,8),M('#a97c56',{roughness:.6}),lx,.22,lz,g));
+ [-1,1].forEach(sx=>mesh(cyl(.016,.016,.3,8),M('#a97c56',{roughness:.6}),sx*.19,.6,-.2,g))});
 {const g=new THREE.Group();g.position.set(3.75,0,1.0);g.rotation.y=.25;scene.add(g);B(.85,1.15,.03,'#fbfcfe',0,1.45,0,g);[-.38,.38].forEach(x=>B(.03,2.0,.03,'#8793a8',x,1,-.03,g));
  [['#ffd75e',-.2,1.78],['#ff8fb1',.12,1.8],['#8fe3b0',-.18,1.5],['#8fc7ff',.14,1.52]].forEach(([c,x,y])=>B(.24,.22,.01,c,x,y,.02,g).castShadow=false);[1.25,1.15,1.05].forEach((y,i)=>B(.5-i*.1,.03,.01,'#2563ff',-.05-i*.05,y,.02,g).castShadow=false)}
 B(4.4,.6,.5,'#e9dfcf',6.8,.3,.31);B(4.42,.04,.52,'#cdbfa6',6.8,.62,.31);[5.15,6.25,7.35,8.45].forEach(x=>B(1.0,.44,.02,'#c9b99e',x,.3,.57));
