@@ -257,7 +257,7 @@ const hAt=y=>{for(let i=1;i<=30;i++)if(HPTS[i].y>=y){const a=HPTS[i-1],b=HPTS[i]
 const HARC=(()=>{let l=0;for(let i=1;i<=30;i++)l+=HPTS[i].distanceTo(HPTS[i-1]);return l})();
 const FEM=['ada','coco','zoe','vera','rosa'],IRIS={sam:'#5b3a22',ada:'#3a2616',otto:'#5d7a8c',max:'#4a3320',coco:'#3f6b4a',wes:'#2e1f14',zoe:'#3f77b5',gijs:'#6b4a2a',vera:'#3a2616',abel:'#4f86a8',rosa:'#4a2f1c',pim:'#5b3a22',hielke:'#3f74b8'};
 const SKIN3={sam:'#e9b490',ada:'#b98058',otto:'#e4ae8a',max:'#d6a078',coco:'#eec0a0',wes:'#8f5f40',zoe:'#ecba96',gijs:'#e1ac86',vera:'#b47b55',abel:'#e7b28e',rosa:'#d29c74',pim:'#eab694',hielke:'#e8b28e'};
-Object.keys(SKIN3).forEach(k=>{const c=new THREE.Color(SKIN3[k]),h={};c.getHSL(h);SKIN3[k]='#'+c.setHSL(h.h+.012,h.s*.62,Math.min(.8,h.l+.025)).getHexString()});
+Object.keys(SKIN3).forEach(k=>{const c=new THREE.Color(SKIN3[k]),h={};c.getHSL(h);SKIN3[k]='#'+c.setHSL(h.h+.012,h.s*.8,Math.min(.8,h.l+.01)).getHexString()});
 const HAIR3={otto:'#8d939c',zoe:'#cf9a3c',abel:'#b07f45',coco:'#a84a26',gijs:'#5a4230'},HS3={otto:'side'};
 function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=SKIN3[k]||t.skin,hc=HAIR3[k]||t.hair,fem=FEM.includes(k),SV=512/HARC;
  const Y=y=>(1-hAt(y).v)*512,SX=y=>1024/(6.2832*hAt(y).r),X=(px,y)=>512+px*SX(y);
@@ -313,9 +313,9 @@ function buildChar(k){const t=T[k],me=k==='hielke',sk=SKIN3[k]||t.skin,sd=shade(
   mk(sph(.062,14,10),sk,0,-.275,0,el,{roughness:.65}).scale.set(.85,1.05,.7);mk(sph(.026,10,8),sk,s*-.04,-.26,.03,el,{roughness:.65});return{up,el}};
  const aN=arm(-1),aP=arm(1);
  const head=new THREE.Group();head.position.set(0,.85,0);head.scale.setScalar(1.02);spine.add(head);
- {const hm=mesh(HEADGEO,new THREE.MeshStandardMaterial({map:faceTex(k),roughness:.85,envMapIntensity:.35}),0,0,0,head);hm.userData.k=k}
+ {const hmat=new THREE.MeshStandardMaterial({map:faceTex(k),roughness:.78});mats.set('hoofd-'+k,hmat);const hm=mesh(HEADGEO,hmat,0,0,0,head);hm.userData.k=k}
  [-1,1].forEach(s=>{mk(sph(.052,12,10),sd,s*.236,-.02,-.01,head,{roughness:.7}).scale.set(.55,1,.8)});
- mk(sph(.026,12,10),sk,0,-.047,.224,head,{roughness:.62}).scale.set(1,.85,.9);
+ mk(sph(.026,12,10),sk,0,-.047,.224,head).scale.set(1,.85,.9);
  /* oogleden: alleen zichtbaar tijdens het knipperen */
  const eyes=[-1,1].map(s=>{const e=mk(sph(.052,14,10),sk,s*.082,.014,.196,head,{roughness:.62});e.scale.set(1,.001,.5);return e});
  const Hr=(ge,x,y,z,sx=1,sy=1,sz=1,c=hc,o)=>{const m=mk(ge,c,x,y,z,head,Object.assign({roughness:.95},o));m.scale.set(sx,sy,sz);return m};
