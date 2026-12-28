@@ -257,7 +257,8 @@ const hAt=y=>{for(let i=1;i<=30;i++)if(HPTS[i].y>=y){const a=HPTS[i-1],b=HPTS[i]
 const HARC=(()=>{let l=0;for(let i=1;i<=30;i++)l+=HPTS[i].distanceTo(HPTS[i-1]);return l})();
 const FEM=['ada','coco','zoe','vera','rosa'],IRIS={sam:'#5b3a22',ada:'#3a2616',otto:'#5d7a8c',max:'#4a3320',coco:'#3f6b4a',wes:'#2e1f14',zoe:'#3f77b5',gijs:'#6b4a2a',vera:'#3a2616',abel:'#4f86a8',rosa:'#4a2f1c',pim:'#5b3a22',hielke:'#3f74b8'};
 const SKIN3={sam:'#e9b490',ada:'#b98058',otto:'#e4ae8a',max:'#d6a078',coco:'#eec0a0',wes:'#8f5f40',zoe:'#ecba96',gijs:'#e1ac86',vera:'#b47b55',abel:'#e7b28e',rosa:'#d29c74',pim:'#eab694',hielke:'#e8b28e'};
-const HAIR3={otto:'#8d939c',zoe:'#cf9a3c',abel:'#b07f45',coco:'#a84a26'},HS3={otto:'side'};
+Object.keys(SKIN3).forEach(k=>{const c=new THREE.Color(SKIN3[k]),h={};c.getHSL(h);SKIN3[k]='#'+c.setHSL(h.h+.012,h.s*.62,Math.min(.8,h.l+.025)).getHexString()});
+const HAIR3={otto:'#8d939c',zoe:'#cf9a3c',abel:'#b07f45',coco:'#a84a26',gijs:'#5a4230'},HS3={otto:'side'};
 function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=SKIN3[k]||t.skin,hc=HAIR3[k]||t.hair,fem=FEM.includes(k),SV=512/HARC;
  const Y=y=>(1-hAt(y).v)*512,SX=y=>1024/(6.2832*hAt(y).r),X=(px,y)=>512+px*SX(y);
  x.fillStyle=sk;x.fillRect(0,0,1024,512);
@@ -266,7 +267,7 @@ function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=SKIN3[k]||t.skin
  if(k==='otto'){x.fillStyle=shade(hc,1.08);x.beginPath();x.moveTo(X(-.2,-.03),Y(-.03));x.quadraticCurveTo(X(-.17,-.1),Y(-.1),X(-.075,-.085),Y(-.085));x.lineTo(X(.075,-.085),Y(-.085));x.quadraticCurveTo(X(.17,-.1),Y(-.1),X(.2,-.03),Y(-.03));x.lineTo(1024*.8,Y(-.03));x.lineTo(1024*.8,512);x.lineTo(1024*.2,512);x.lineTo(1024*.2,Y(-.03));x.closePath();x.fill()}
  /* zachte schaduw onder de kin en rond de oogkassen */
  {const g=x.createLinearGradient(0,Y(-.12),0,Y(-.236));g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(90,50,30,.12)');x.fillStyle=g;x.fillRect(0,Y(-.12),1024,512)}
- [-1,1].forEach(s=>{const cx=X(s*.128,-.065),cy=Y(-.065),g=x.createRadialGradient(cx,cy,0,cx,cy,40);g.addColorStop(0,'rgba(226,120,118,.2)');g.addColorStop(1,'rgba(226,120,118,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,30,34,0,0,7);x.fill()});
+
  const ey=.012,ew=.038*SX(ey),eh=.05*SV,lash=k==='otto'?'#5a5f69':'#241812';
  [-1,1].forEach(s=>{const cx=X(s*.082,ey),cy=Y(ey),ix=cx-s*ew*.06,iy=cy+eh*.1;
   x.fillStyle='rgba(120,70,50,.08)';x.beginPath();x.ellipse(cx,cy-eh*.1,ew*1.22,eh*1.28,0,0,7);x.fill();
