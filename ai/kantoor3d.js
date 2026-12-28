@@ -59,6 +59,8 @@ const sun=new THREE.DirectionalLight('#ffe9c4',3.1);sun.position.set(-9,13,10.5)
 {const big=innerWidth>900?4096:2048;sun.shadow.mapSize.set(big,big)}Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=6;
 scene.add(sun,sun.target);
 const fill=new THREE.DirectionalLight('#8fb6ff',.55);fill.position.set(20,10,-4);scene.add(fill);
+/* zacht licht vanaf de kijker, zodat gezichten nooit in het donker staan */
+const front=new THREE.DirectionalLight('#fff3e4',1.2);front.position.set(24,15,24);front.target.position.set(7,0,6.5);scene.add(front);scene.add(front.target);
 
 const mats=new Map();
 const M=(c,o)=>{const key=c+(o?JSON.stringify(o):'');if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.78,metalness:0},o)));return mats.get(key)};
@@ -266,7 +268,6 @@ function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=SKIN3[k]||t.skin
   x.fillStyle=sk;x.beginPath();x.ellipse(512,Y(.168),150,16,0,0,7);x.fill()}
  if(k==='otto'){x.fillStyle=shade(hc,1.08);x.beginPath();x.moveTo(X(-.2,-.03),Y(-.03));x.quadraticCurveTo(X(-.17,-.1),Y(-.1),X(-.075,-.085),Y(-.085));x.lineTo(X(.075,-.085),Y(-.085));x.quadraticCurveTo(X(.17,-.1),Y(-.1),X(.2,-.03),Y(-.03));x.lineTo(1024*.8,Y(-.03));x.lineTo(1024*.8,512);x.lineTo(1024*.2,512);x.lineTo(1024*.2,Y(-.03));x.closePath();x.fill()}
  /* zachte schaduw onder de kin en rond de oogkassen */
- {const g=x.createLinearGradient(0,Y(-.12),0,Y(-.236));g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(90,50,30,.12)');x.fillStyle=g;x.fillRect(0,Y(-.12),1024,512)}
 
  const ey=.012,ew=.038*SX(ey),eh=.05*SV,lash=k==='otto'?'#5a5f69':'#241812';
  [-1,1].forEach(s=>{const cx=X(s*.082,ey),cy=Y(ey),ix=cx-s*ew*.06,iy=cy+eh*.1;
@@ -275,7 +276,7 @@ function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=SKIN3[k]||t.skin
   x.save();x.beginPath();x.ellipse(cx,cy,ew,eh,0,0,7);x.clip();
   const g=x.createRadialGradient(ix,iy,2,ix,iy,eh*.74);g.addColorStop(0,shade(IRIS[k],1.5));g.addColorStop(.7,IRIS[k]);g.addColorStop(1,shade(IRIS[k],.55));x.fillStyle=g;x.beginPath();x.ellipse(ix,iy,ew*.84,eh*.8,0,0,7);x.fill();
   x.fillStyle='#120d0b';x.beginPath();x.ellipse(ix,iy,ew*.46,eh*.44,0,0,7);x.fill();
-  x.fillStyle='rgba(30,18,14,.22)';x.fillRect(cx-ew,cy-eh,ew*2,eh*.45);
+  x.fillStyle='rgba(30,18,14,.12)';x.fillRect(cx-ew,cy-eh,ew*2,eh*.4);
   x.fillStyle='#fff';x.beginPath();x.ellipse(ix-ew*.24,iy-eh*.3,ew*.22,eh*.2,0,0,7);x.fill();x.beginPath();x.ellipse(ix+ew*.26,iy+eh*.3,ew*.1,eh*.09,0,0,7);x.fill();x.restore();
   x.strokeStyle=lash;x.lineCap='round';x.lineWidth=eh*.2;x.beginPath();x.ellipse(cx,cy,ew*1.02,eh*1.02,0,Math.PI*1.06,Math.PI*1.94);x.stroke();
   if(fem){x.lineWidth=eh*.15;x.beginPath();x.moveTo(cx+s*ew*.9,cy-eh*.5);x.lineTo(cx+s*ew*1.4,cy-eh*.95);x.moveTo(cx+s*ew*.6,cy-eh*.82);x.lineTo(cx+s*ew*.95,cy-eh*1.25);x.stroke()}
@@ -346,6 +347,8 @@ function buildChar(k){const t=T[k],me=k==='hielke',sk=SKIN3[k]||t.skin,sd=shade(
  const beer=hold(h=>{mk(cyl(.05,.045,.16,14),'#f2a93b',0,-.02,0,h,{roughness:.3});mk(cyl(.053,.053,.04,14),'#fff',0,.075,0,h)});
  const bat=hold(h=>{mk(box(.03,.12,.03),'#cfc4b1',0,.02,0,h);mk(cyl(.1,.1,.02,20),'#e0453a',0,-.1,0,h).rotation.x=Math.PI/2},k==='wes'?aN:aP);
  const pen=hold(h=>{mk(cyl(.01,.01,.18,6),'#f5f7fb',0,.02,.02,h).rotation.x=.6});
+ /* op de agents zelf valt geen schaduw: geen donkere vlekken op gezicht en kleding */
+ g.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
  return{g,body,spine,lN,lP,aN,aP,head,eyes,hp,food,beer,bat,pen}}
 
 /* ---------- staat per poppetje ---------- */
@@ -447,8 +450,8 @@ function setBreak(){const b=breakNow();if(b===brk)return;brk=b;drawSign(b==='bor
  KEYS.forEach(k=>{const c=C[k];hold(c);if(c.mode==='idle'){idleLabel(c);if(!c.q.length&&c.placed)goIdle(c)}});ppCheck()}
 let skyNow='';
 function setSky(){const{m}=nl(),s=['day','dusk','night'].includes(SQ)?SQ:m>=450&&m<1020?'day':(m>=390&&m<450)||(m>=1020&&m<1140)?'dusk':'night';if(s===skyNow)return;skyNow=s;drawSky(s);
- const L={day:[.62,'#dbe7ff',3.1,'#ffe9c4',.5,0,0,0,1.08,1,.2],dusk:[.5,'#ecd6e6',1.9,'#ffa870',.4,10,18,14,1.08,.7,.26],night:[.42,'#a3b6e6',.45,'#b3c8ff',.3,24,34,30,1.1,.38,0]}[s];
- sunSpots.forEach(m=>{m.material.opacity=L[10];m.material.color.set(s==='dusk'?'#ffb070':'#ffe2a8')});lampGlow.material.opacity=s==='day'?.18:.6;hemi.intensity=L[0];hemi.color.set(L[1]);sun.intensity=L[2];sun.color.set(L[3]);fill.intensity=L[4];lampL.intensity=L[5];roomL.intensity=L[6];deskL.intensity=L[7];renderer.toneMappingExposure=L[8];lampM.emissiveIntensity=s==='day'?.5:1.8;scene.environmentIntensity=L[9];mats.forEach(m=>{m.envMapIntensity=L[9]});}
+ const L={day:[.7,'#dbe7ff',2.6,'#ffe9c4',.5,0,0,0,1.08,1,.2],dusk:[.5,'#ecd6e6',1.9,'#ffa870',.4,10,18,14,1.08,.7,.26],night:[.42,'#a3b6e6',.45,'#b3c8ff',.3,24,34,30,1.1,.38,0]}[s];
+ sunSpots.forEach(m=>{m.material.opacity=L[10];m.material.color.set(s==='dusk'?'#ffb070':'#ffe2a8')});lampGlow.material.opacity=s==='day'?.18:.6;front.intensity=s==='day'?1.2:s==='dusk'?.9:.6;hemi.intensity=L[0];hemi.color.set(L[1]);sun.intensity=L[2];sun.color.set(L[3]);fill.intensity=L[4];lampL.intensity=L[5];roomL.intensity=L[6];deskL.intensity=L[7];renderer.toneMappingExposure=L[8];lampM.emissiveIntensity=s==='day'?.5:1.8;scene.environmentIntensity=L[9];mats.forEach(m=>{m.envMapIntensity=L[9]});}
 
 /* ---------- samenvatting, lijst en muurscherm ---------- */
 const badge=root.querySelector('.k-badge'),list=root.querySelector('.k-list'),feedEl=root.querySelector('.k-feed');

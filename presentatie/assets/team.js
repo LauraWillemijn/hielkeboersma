@@ -69,7 +69,7 @@ ${eyes}${lid}${smile}${hairFront(t)}${acc(t)}`;
   if(bare)return body;
   if(FOTO.includes(key))return `<svg class="toon" viewBox="0 0 100 100" role="img" aria-label="${t.name}, ${t.role}">
 <defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>
-<g clip-path="url(#${id})"><rect width="100" height="100" fill="${t.bg}"/><image href="${BASE}${key}.webp?v=1" x="-4" y="2" width="108" height="108" preserveAspectRatio="xMidYMid slice"/></g></svg>`;
+<g clip-path="url(#${id})"><rect width="100" height="100" fill="${t.bg}"/><image href="${BASE}${key}.webp?v=2" x="-4" y="2" width="108" height="108" preserveAspectRatio="xMidYMid slice"/></g></svg>`;
   return `<svg class="toon" viewBox="0 0 100 100" role="img" aria-label="${t.name}, ${t.role}">
 <defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>
 <g clip-path="url(#${id})">
