@@ -257,7 +257,7 @@ const hAt=y=>{for(let i=1;i<=30;i++)if(HPTS[i].y>=y){const a=HPTS[i-1],b=HPTS[i]
 const HARC=(()=>{let l=0;for(let i=1;i<=30;i++)l+=HPTS[i].distanceTo(HPTS[i-1]);return l})();
 const FEM=['ada','coco','zoe','vera','rosa'],IRIS={sam:'#5b3a22',ada:'#3a2616',otto:'#5d7a8c',max:'#4a3320',coco:'#3f6b4a',wes:'#2e1f14',zoe:'#3f77b5',gijs:'#6b4a2a',vera:'#3a2616',abel:'#4f86a8',rosa:'#4a2f1c',pim:'#5b3a22',hielke:'#3f74b8'};
 const SKIN3={sam:'#e9b490',ada:'#b98058',otto:'#e4ae8a',max:'#d6a078',coco:'#eec0a0',wes:'#8f5f40',zoe:'#ecba96',gijs:'#e1ac86',vera:'#b47b55',abel:'#e7b28e',rosa:'#d29c74',pim:'#eab694',hielke:'#e8b28e'};
-Object.keys(SKIN3).forEach(k=>{const c=new THREE.Color(SKIN3[k]),h={};c.getHSL(h);SKIN3[k]='#'+c.setHSL(h.h+.012,h.s*.8,Math.min(.8,h.l+.01)).getHexString()});
+Object.keys(SKIN3).forEach(k=>{const c=new THREE.Color(SKIN3[k]),h={};c.getHSL(h);SKIN3[k]='#'+c.setHSL(h.h+.012,h.s*.98,Math.min(.8,h.l+.01)).getHexString()});
 const HAIR3={otto:'#8d939c',zoe:'#cf9a3c',abel:'#b07f45',coco:'#a84a26',gijs:'#5a4230'},HS3={otto:'side'};
 function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=SKIN3[k]||t.skin,hc=HAIR3[k]||t.hair,fem=FEM.includes(k),SV=512/HARC;
  const Y=y=>(1-hAt(y).v)*512,SX=y=>1024/(6.2832*hAt(y).r),X=(px,y)=>512+px*SX(y);
@@ -617,6 +617,13 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000||0),t=now/1000;last=now;
   if(p>=1){scene.remove(f.m);FLY.splice(i,1);f.done();continue}const e=p*p*(3-2*p);f.m.position.set(lerp(f.from[0],f.c.pos[0],e),lerp(f.from[1],1.5,e)+Math.sin(p*Math.PI)*2.2,lerp(f.from[2],f.c.pos[1],e))}
  renderer.render(scene,cam);
  if(visible&&!document.hidden)requestAnimationFrame(loop);else running=false}
+/* portretten van de agents, voor de avatars elders op de site (alleen met ?portret=1) */
+if(QS.has('portret'))window.KPORTRET=k=>{const c=C[k],m=c.m,pc=new THREE.OrthographicCamera(-.37,.37,.37,-.37,.1,30),keep={p:m.g.position.clone(),r:m.g.rotation.y,by:m.body.position.y,v:m.g.visible};
+ m.g.position.set(-60,40,-60);m.g.rotation.y=.5;m.g.visible=true;m.body.position.y=0;m.spine.rotation.set(0,0,0);m.head.rotation.set(0,-.12,0);m.eyes.forEach(e=>e.visible=false);
+ [m.aN,m.aP].forEach(a=>{a.up.rotation.set(0,0,0);a.el.rotation.set(0,0,0)});
+ pc.position.set(-60+2.6,41.9,-60+4.2);pc.lookAt(-60,41.43,-60);pc.updateMatrixWorld(true);
+ renderer.setSize(512,512,false);renderer.render(scene,pc);const u=cv.toDataURL('image/webp',.92);
+ m.g.position.copy(keep.p);m.g.rotation.y=keep.r;m.body.position.y=keep.by;m.g.visible=keep.v;fit();return u};
 function kick(){if(!running&&visible&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(loop)}}
 
 /* ---------- start ---------- */

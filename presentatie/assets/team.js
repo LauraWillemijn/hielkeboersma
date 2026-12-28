@@ -49,6 +49,9 @@ function acc(t){
   return s;
 }
 let UID=0;
+/* portretten uit het 3D-kantoor, zodat de agents overal op de site hetzelfde gezicht hebben */
+const BASE=((document.currentScript&&document.currentScript.src)||'/presentatie/assets/team.js').replace(/team\.js.*$/,'')+'agents/';
+const FOTO=['sam','ada','otto','max','coco','wes','zoe','gijs','vera','abel','rosa','pim'];
 function avatar(key,bare){
   const t=T[key];if(!t)return '';const id='c-'+key+'-'+(++UID);
   const eyes=t.acc.includes('glasses')?`<circle cx="43" cy="46" r="1.9" fill="${INK}"/><circle cx="57" cy="46" r="1.9" fill="${INK}"/>`:`<circle cx="43" cy="46" r="2.3" fill="${INK}"/><circle cx="57" cy="46" r="2.3" fill="${INK}"/><circle cx="43.8" cy="45.2" r=".7" fill="#fff"/><circle cx="57.8" cy="45.2" r=".7" fill="#fff"/>`;
@@ -64,6 +67,9 @@ function avatar(key,bare){
 ${eyes}${lid}${smile}${hairFront(t)}${acc(t)}`;
   /* bare: los poppetje zonder cirkel, om in een andere SVG te zetten */
   if(bare)return body;
+  if(FOTO.includes(key))return `<svg class="toon" viewBox="0 0 100 100" role="img" aria-label="${t.name}, ${t.role}">
+<defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>
+<g clip-path="url(#${id})"><rect width="100" height="100" fill="${t.bg}"/><image href="${BASE}${key}.webp?v=1" x="-4" y="2" width="108" height="108" preserveAspectRatio="xMidYMid slice"/></g></svg>`;
   return `<svg class="toon" viewBox="0 0 100 100" role="img" aria-label="${t.name}, ${t.role}">
 <defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>
 <g clip-path="url(#${id})">
