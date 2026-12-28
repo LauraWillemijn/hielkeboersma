@@ -177,3 +177,91 @@
 .t-lunch .kc.idle .kc-food{display:block}
 .t-borrel .kc.idle .kc-beer{display:block;animation:kswing 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 .t-lunch .kc-bat,.t-borrel .kc-bat{display:none!important}
+
+/* ---------- versie 2: meer kleur, licht en detail ---------- */
+.kantoor{background:radial-gradient(70% 55% at 50% 60%,#1a2a5c 0%,#111b3a 38%,#0b1222 74%)}
+.k-under{opacity:.9}
+.k-bulb{animation:kbulb 2.8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s)}
+@keyframes kbulb{from{opacity:.4}to{opacity:1}}
+.k-robo{animation:krobo 34s ease-in-out infinite alternate}
+@keyframes krobo{to{transform:translate(var(--bx),var(--by))}}
+.k-srv{animation:kled var(--spd,1.6s) steps(2) infinite;animation-delay:calc(var(--i)*-.21s)}
+.k-ring{animation:kbulb 1.8s ease-in-out infinite alternate}
+.k-steam{fill:none;stroke:rgba(255,255,255,.6);stroke-width:2.2;stroke-linecap:round;animation:ksteam 2.6s ease-out infinite}
+.k-steam.s2{animation-delay:-1.3s}
+@keyframes ksteam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-12px)}}
+.k-lampglow{opacity:.7;pointer-events:none}
+.k-dim{opacity:0;pointer-events:none;transition:opacity 2s}
+#k-top{pointer-events:none}
+
+/* uitzicht en daglicht */
+.k-sky{fill:url(#k-skyd)}.sky-dusk .k-sky{fill:url(#k-skyk)}.sky-night .k-sky{fill:url(#k-skyn)}
+.k-sun{fill:#fff2b0}.sky-dusk .k-sun{fill:#ffb36b}.sky-night .k-sun{fill:#eef3ff}
+.k-star{fill:#fff;opacity:0}
+.sky-night .k-star{animation:kbulb 2s infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+.k-bld{fill:#2c4a7c}.sky-dusk .k-bld{fill:#3a2f5e}.sky-night .k-bld{fill:#0c1528}
+.k-lit{fill:#ffd98a;opacity:0}.sky-dusk .k-lit{opacity:.7}.sky-night .k-lit{opacity:1}
+.sky-dusk .k-dim{opacity:.08}.sky-night .k-dim{opacity:.2}
+.sky-night .k-lampglow{opacity:1}
+.f-onair .k-studiofloor{fill:#6b2233}
+
+/* schermen op de bureaus */
+.k-scr{fill:#0e182b}.kd.on .k-scr{fill:#14295a}
+.k-sc{opacity:0;transition:opacity .4s}.kd.on .k-sc{opacity:1}
+.kd.on .k-bar{animation:kbar 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes kbar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.kd.on .k-ln{animation:kln 2.8s steps(6) infinite;animation-delay:calc(var(--i)*-.45s);transform-box:fill-box;transform-origin:0 50%}
+@keyframes kln{0%{transform:scaleX(.1)}60%,100%{transform:scaleX(1)}}
+.kd.on .k-head{animation:khead 3s linear infinite}
+@keyframes khead{to{transform:translateX(33px)}}
+.kd.on .k-wv{animation:kwv .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s);transform-box:fill-box;transform-origin:50% 50%}
+@keyframes kwv{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.kd.on .k-shp{animation:kshp 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.kd.on .k-shp.s2{animation-delay:-.8s}.kd.on .k-shp.s3{animation-delay:-1.6s}
+@keyframes kshp{from{transform:scale(.7) rotate(-12deg)}to{transform:scale(1.1) rotate(12deg)}}
+.k-sl.s2{opacity:0}
+.kd.on .k-sl{animation:ksl 5s steps(1) infinite}.kd.on .k-sl.s2{animation-delay:-2.5s}
+@keyframes ksl{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+.k-pop{font-size:15px;font-weight:800;fill:#bfe3ff;opacity:0;text-anchor:middle}
+.kd.on .k-pop{animation:kpop 3.3s linear infinite;animation-delay:calc(var(--i)*-1.1s)}
+@keyframes kpop{0%{opacity:0;transform:translateY(0)}18%{opacity:.95}100%{opacity:0;transform:translateY(-44px)}}
+
+/* poppetjes: armen, schoenen en tekstballonnen */
+.kc-shoe{fill:#eef2f8}
+.kc-chair{display:none}.p-desk .kc-chair{display:block}
+.p-desk .kc-arm{display:none}
+.kc.walk .kc-arm{animation:karm .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 8%}
+.kc.walk .kc-arm.ar{animation-direction:alternate-reverse}
+@keyframes karm{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.kc-bub{display:none}
+.kc-bt{font-size:21px;font-weight:900;fill:#172232}
+.kc-d{fill:#2563ff;animation:kled .6s infinite alternate}.kc-d.d2{animation-delay:.2s}.kc-d.d3{animation-delay:.4s}
+.kc.idle:not(.walk) .b-t{display:block;opacity:0;animation:kchat 16s infinite;animation-delay:calc(var(--r)*-16s)}
+@keyframes kchat{0%,100%{opacity:0}4%,18%{opacity:1}22%{opacity:0}}
+.kc.bq .b-q,.kc.bt .b-t,.kc.bi .b-i{display:block;opacity:1;animation:kbubin .3s ease-out}
+@keyframes kbubin{from{opacity:0;transform:translateY(6px)}}
+.kl-fix{pointer-events:none;cursor:default;background:rgba(9,15,27,.72);padding:.25em .7em .3em}
+.kl-fix .n{font-size:.9em}
+
+/* vrijdagmiddagborrel */
+.k-disco{opacity:0;mix-blend-mode:screen}
+.t-borrel .k-disco{animation:kdisco 1.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.3s)}
+@keyframes kdisco{from{opacity:.06}to{opacity:.5}}
+.k-party{display:none}.t-borrel .k-party{display:block}
+.k-ballspin{animation:kled .5s steps(2) infinite}
+.k-mnote{font-size:26px;font-weight:800;opacity:0;animation:knote 3.6s linear infinite;animation-delay:calc(var(--i)*-1.2s)}
+@keyframes knote{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.k-nb{display:none}.t-borrel .k-nb{display:block}.t-borrel .k-nk{display:none}
+.t-borrel .k-bulb{animation-duration:.5s}
+.t-borrel .kc.idle.p-stand:not(.walk) .kc-up{animation:kdance .5s ease-in-out infinite alternate;animation-delay:calc(var(--r)*-.5s);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes kdance{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+
+/* knop onder het kantoor */
+.k-more{margin-top:36px;display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
+.k-more p{max-width:none;color:rgba(255,255,255,.82);font-size:18px}
+.kantoor .k-more .btn{background:#fff;color:var(--navy)}
+.kantoor .k-more .btn:hover{background:var(--blue-l)}
+
+/* tijdens lunch en borrel alleen de naam: anders staat de kantine vol labels */
+.kl[data-kind=break] .rl{display:none}
+.kl[data-kind=break] .n::after{content:""}

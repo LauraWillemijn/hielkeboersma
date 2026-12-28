@@ -374,7 +374,7 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 .who:hover .go .arr{transform:translateX(4px)}
 @media(max-width:980px){.pils{grid-template-columns:1fr}.biz{grid-template-columns:1fr}.hero-grid>.hero-pic-wrap{order:3}.apps{grid-template-columns:1fr}.make{grid-template-columns:1fr 1fr;height:auto}.make figure{aspect-ratio:1}.make figure:first-child{grid-column:1/-1;aspect-ratio:16/10}.steps ol{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="/ai/kantoor.css?v=6">
+<link rel="stylesheet" href="/ai/kantoor.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -382,9 +382,9 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 <header>
   <div class="wrap nav">
     <a class="wm" href="/" aria-label="Hielke Boersma, naar de homepage"><span class="mark" aria-hidden="true"></span><span>Hielke <span>Boersma</span></span></a>
+    <a class="l" href="#live">Agents</a>
     <a class="l" href="#werkwijze">Werkwijze</a>
     <a class="l" href="#toepassingen">Toepassingen</a>
-    <a class="l" href="#praktijk">Praktijk</a>
     <a class="l" href="#trajecten">Trajecten</a>
     <a class="l" href="#contact">Contact</a>
     <a class="btn" href="#contact">Plan een kennismaking</a>
@@ -417,6 +417,74 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
   </div>
 </section>
 
+
+<!-- LIVE KANTOOR -->
+<section class="kantoor" id="live">
+  <div class="wrap">
+    <div class="k-top">
+      <h2 class="rise">Een team <em>van agents.</em></h2>
+      <div>
+        <p class="lead rise" style="--i:1">Dit zijn de twaalf agents achter Storio Podcasts en Storio Media, getekend als collega's op kantoor. Een agent die werkt, zit aan een bureau. Een agent die niets te doen heeft, zit in de kantine. Klik op een agent om te zien wat die doet.</p>
+        <p class="k-badge rise" style="--i:2" data-s="sim"><u></u><span>Simulatie</span></p>
+      </div>
+    </div>
+    <div class="k-scroll"><div class="k-stage"></div></div>
+    <div class="k-try">
+      <p><b>Geef zelf een opdracht.</b>En kijk welke agents de opdracht oppakken.</p>
+      <div class="k-btns">
+        <button type="button" data-demo="mail">Stel een mail op</button>
+        <button type="button" data-demo="video">Maak een video</button>
+        <button type="button" data-demo="web">Pas de website aan</button>
+        <button type="button" data-demo="idee">Werk een idee uit</button>
+      </div>
+      <p class="k-say" aria-live="polite">Kies een opdracht en kijk wie er opstaat.</p>
+    </div>
+    <ul class="k-list" aria-label="Wie doet wat op dit moment"></ul>
+    <div class="k-foot">
+      <ul class="k-feed" aria-label="Laatste activiteit"></ul>
+      <p class="k-note">Je ziet welk soort werk er gebeurt. Voor wie het werk is en wat erin staat, blijft binnen.</p>
+    </div>
+    <div class="k-more"><p>Zo werkt een team van agents. Benieuwd wat een agent precies is en wat de agents in mijn bedrijven doen?</p><a class="btn" href="#praktijk">Leer meer over agents <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- EIGEN BEDRIJVEN -->
+<section class="how" id="praktijk">
+  <div class="wrap">
+    <h2 class="rise" style="margin-bottom:clamp(28px,3vw,48px)"><span class="ln2">Eerst zelf gedaan.</span> <em class="ln2">In twee bedrijven.</em></h2>
+    <p class="lead rise" style="--i:1;margin-top:0">Wat ik teams aanraad, draait elke dag in mijn eigen bedrijven. Beide bedrijven werken met een team van agents. Hieronder zie je per bedrijf welke agent welk werk doet.</p>
+    <p class="agentdef rise" style="--i:2"><b>Wat is een agent?</b> Een AI-collega met één duidelijke taak, een eigen werkinstructie en toegang tot de systemen die daarvoor nodig zijn. Een agent gaat zelf aan de slag, op een vast moment of na een opdracht. Ik heb elke agent een naam gegeven.</p>
+    <div class="biz">
+      <article class="app rise">
+        <svg class="logo" viewBox="0 0 160 44" role="img" aria-label="Storio Podcasts"><text x="0" y="29" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="27" fill="#101926">Storio</text><text x="8.5" y="41" font-family="'DM Sans', sans-serif" font-weight="600" font-size="7.5" letter-spacing="3.5" fill="#2e9e60">PODCASTS</text></svg>
+        <h3>Podcasts voor organisaties</h3>
+        <p>Storio Podcasts maakt podcasts voor organisaties: van concept en opname op locatie tot montage en publicatie. Onder meer voor FC Utrecht, PharmaPartners en Gemeente Groningen.</p>
+        <p class="lbl">De agents in dit bedrijf</p>
+        <ul>
+          <li><span class="tw" data-toon="sam"></span><div><b>Sam <em>· sales agent</em></b><span>Zoekt elke werkdag organisaties waar een podcast past en schrijft de eerste mail als concept.</span></div></li>
+          <li><span class="tw" data-toon="ada"></span><div><b>Ada <em>· agent voor inbox en agenda</em></b><span>Houdt de mailbox bij en maakt een uur voor elk gesprek een briefing.</span></div></li>
+          <li><span class="tw" data-toon="otto"></span><div><b>Otto <em>· agent voor voorstellen</em></b><span>Rekent de prijs uit en zet het voorstel klaar, binnen de kaders die ik heb vastgelegd.</span></div></li>
+          <li><span class="tw" data-toon="wes"></span><div><b>Wes <em>· website agent</em></b><span>Bouwde de website en houdt de vindbaarheid bij.</span></div></li>
+        </ul>
+        <p class="self">Opnemen, interviewen en het eindoordeel doe ik zelf.</p>
+      </article>
+      <article class="app rise" style="--i:1">
+        <svg class="logo" viewBox="0 0 160 44" role="img" aria-label="Storio Media"><text x="0" y="29" font-family="'Fraunces',Georgia,serif" font-size="27" font-weight="800" fill="#101926">Storio</text><text x="45.80" text-anchor="middle" y="41" font-family="'DM Sans',sans-serif" font-size="7.5" font-weight="600" fill="#2e9e60" letter-spacing="7.4">MEDIA</text></svg>
+        <h3>Video's, gemaakt met AI</h3>
+        <p>Storio Media maakt video's voor bedrijven: uitleganimaties, productvideo's en bedrijfsfilms. Concept, beeld, stem en muziek komen tot stand met AI, waardoor een video binnen een week klaar is.</p>
+        <p class="lbl">De agents in dit bedrijf</p>
+        <ul>
+          <li><span class="tw" data-toon="gijs"></span><div><b>Gijs <em>· agent voor beeld</em></b><span>Maakt de beelden in de huisstijl van de klant.</span></div></li>
+          <li><span class="tw" data-toon="vera"></span><div><b>Vera <em>· agent voor montage</em></b><span>Zet beeld, titels en animatie in elkaar tot één video.</span></div></li>
+          <li><span class="tw" data-toon="abel"></span><div><b>Abel <em>· agent voor stem en muziek</em></b><span>Maakt de voice-over en kiest muziek en geluidseffecten.</span></div></li>
+          <li><span class="tw" data-toon="max"></span><div><b>Max <em>· social agent</em></b><span>Schrijft de posts en zet ze klaar voor Instagram en LinkedIn.</span></div></li>
+        </ul>
+        <p class="self">Het idee, de regie en de laatste check blijven mensenwerk.</p>
+      </article>
+    </div>
+    <p class="biz-sum rise">Twee bedrijven, één mens en twaalf agents. Zonder IT-achtergrond en zonder zelf een regel code te schrijven.</p>
+  </div>
+</section>
 
 <!-- WAAROM -->
 <section class="how" id="waarom">
@@ -509,72 +577,9 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
   </div>
 </section>
 
-<!-- EIGEN BEDRIJVEN -->
-<section class="how" id="praktijk">
-  <div class="wrap">
-    <h2 class="rise" style="margin-bottom:clamp(28px,3vw,48px)"><span class="ln2">Eerst zelf gedaan.</span> <em class="ln2">In twee bedrijven.</em></h2>
-    <p class="lead rise" style="--i:1;margin-top:0">Wat ik teams aanraad, draait elke dag in mijn eigen bedrijven. Beide bedrijven werken met een team van agents. Hieronder zie je per bedrijf welke agent welk werk doet.</p>
-    <p class="agentdef rise" style="--i:2"><b>Wat is een agent?</b> Een AI-collega met één duidelijke taak, een eigen werkinstructie en toegang tot de systemen die daarvoor nodig zijn. Een agent gaat zelf aan de slag, op een vast moment of na een opdracht. Ik heb elke agent een naam gegeven.</p>
-    <div class="biz">
-      <article class="app rise">
-        <svg class="logo" viewBox="0 0 160 44" role="img" aria-label="Storio Podcasts"><text x="0" y="29" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="27" fill="#101926">Storio</text><text x="8.5" y="41" font-family="'DM Sans', sans-serif" font-weight="600" font-size="7.5" letter-spacing="3.5" fill="#2e9e60">PODCASTS</text></svg>
-        <h3>Podcasts voor organisaties</h3>
-        <p>Storio Podcasts maakt podcasts voor organisaties: van concept en opname op locatie tot montage en publicatie. Onder meer voor FC Utrecht, PharmaPartners en Gemeente Groningen.</p>
-        <p class="lbl">De agents in dit bedrijf</p>
-        <ul>
-          <li><span class="tw" data-toon="sam"></span><div><b>Sam <em>· sales agent</em></b><span>Zoekt elke werkdag organisaties waar een podcast past en schrijft de eerste mail als concept.</span></div></li>
-          <li><span class="tw" data-toon="ada"></span><div><b>Ada <em>· agent voor inbox en agenda</em></b><span>Houdt de mailbox bij en maakt een uur voor elk gesprek een briefing.</span></div></li>
-          <li><span class="tw" data-toon="otto"></span><div><b>Otto <em>· agent voor voorstellen</em></b><span>Rekent de prijs uit en zet het voorstel klaar, binnen de kaders die ik heb vastgelegd.</span></div></li>
-          <li><span class="tw" data-toon="wes"></span><div><b>Wes <em>· website agent</em></b><span>Bouwde de website en houdt de vindbaarheid bij.</span></div></li>
-        </ul>
-        <p class="self">Opnemen, interviewen en het eindoordeel doe ik zelf.</p>
-      </article>
-      <article class="app rise" style="--i:1">
-        <svg class="logo" viewBox="0 0 160 44" role="img" aria-label="Storio Media"><text x="0" y="29" font-family="'Fraunces',Georgia,serif" font-size="27" font-weight="800" fill="#101926">Storio</text><text x="45.80" text-anchor="middle" y="41" font-family="'DM Sans',sans-serif" font-size="7.5" font-weight="600" fill="#2e9e60" letter-spacing="7.4">MEDIA</text></svg>
-        <h3>Video's, gemaakt met AI</h3>
-        <p>Storio Media maakt video's voor bedrijven: uitleganimaties, productvideo's en bedrijfsfilms. Concept, beeld, stem en muziek komen tot stand met AI, waardoor een video binnen een week klaar is.</p>
-        <p class="lbl">De agents in dit bedrijf</p>
-        <ul>
-          <li><span class="tw" data-toon="gijs"></span><div><b>Gijs <em>· agent voor beeld</em></b><span>Maakt de beelden in de huisstijl van de klant.</span></div></li>
-          <li><span class="tw" data-toon="vera"></span><div><b>Vera <em>· agent voor montage</em></b><span>Zet beeld, titels en animatie in elkaar tot één video.</span></div></li>
-          <li><span class="tw" data-toon="abel"></span><div><b>Abel <em>· agent voor stem en muziek</em></b><span>Maakt de voice-over en kiest muziek en geluidseffecten.</span></div></li>
-          <li><span class="tw" data-toon="max"></span><div><b>Max <em>· social agent</em></b><span>Schrijft de posts en zet ze klaar voor Instagram en LinkedIn.</span></div></li>
-        </ul>
-        <p class="self">Het idee, de regie en de laatste check blijven mensenwerk.</p>
-      </article>
-    </div>
-    <p class="biz-sum rise">Twee bedrijven, één mens en twaalf agents. Zonder IT-achtergrond en zonder zelf een regel code te schrijven.</p>
-  </div>
-</section>
 
-<!-- LIVE KANTOOR -->
-<section class="kantoor" id="live">
-  <div class="wrap">
-    <div class="k-top">
-      <h2 class="rise">Een team <em>van agents.</em></h2>
-      <div>
-        <p class="lead rise" style="--i:1">Dit zijn de twaalf agents achter Storio Podcasts en Storio Media, getekend als collega's op kantoor. Een agent die werkt, zit aan een bureau. Een agent die niets te doen heeft, zit in de kantine. Klik op een agent om te zien wat die doet.</p>
-        <p class="k-badge rise" style="--i:2" data-s="sim"><u></u><span>Simulatie</span></p>
-      </div>
-    </div>
-    <div class="k-scroll"><div class="k-stage"></div></div>
-    <div class="k-try">
-      <p><b>Geef zelf een opdracht.</b>En kijk welke agents de opdracht oppakken.</p>
-      <div class="k-btns">
-        <button type="button" data-demo="mail">Stel een mail op</button>
-        <button type="button" data-demo="video">Maak een video</button>
-        <button type="button" data-demo="web">Pas de website aan</button>
-        <button type="button" data-demo="idee">Werk een idee uit</button>
-      </div>
-      <p class="k-say" aria-live="polite">Kies een opdracht en kijk wie er opstaat.</p>
-    </div>
-    <ul class="k-list" aria-label="Wie doet wat op dit moment"></ul>
-    <div class="k-foot">
-      <ul class="k-feed" aria-label="Laatste activiteit"></ul>
-      <p class="k-note">Je ziet welk soort werk er gebeurt. Voor wie het werk is en wat erin staat, blijft binnen.</p>
-    </div>
-  </div>
-</section>
+
+
 
 <!-- AANPAK -->
 <section class="how" id="aanpak">
@@ -658,7 +663,7 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 </footer>
 
 <script src="/presentatie/assets/team.js"></script>
-<script src="/ai/kantoor.js?v=8" defer></script>
+<script src="/ai/kantoor.js?v=9" defer></script>
 <script>
 
 
