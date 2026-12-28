@@ -304,3 +304,16 @@
 .k-talk{opacity:0}
 .kd.on .k-talk{animation:ktalk 1.2s ease-out infinite;animation-delay:calc(var(--i)*.18s)}
 @keyframes ktalk{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+
+/* ---------- 3D-versie ---------- */
+.k-gl{display:block;width:100%;aspect-ratio:1560/1000;touch-action:pan-y}
+.k3d .kl{transform:translate(-50%,-100%)}
+.k3d .kl.side{transform:translate(1.4em,-50%)}
+.k3d .kl.side.flip{transform:translate(calc(-100% - 1.4em),-50%)}
+.kl .qb{display:none;position:absolute;left:-.7em;top:-1.5em;min-width:1.7em;height:1.7em;border-radius:1em;background:#ffb86b;color:#172232;font-style:normal;font-weight:900;text-align:center;line-height:1.7em;padding:0 .35em;box-shadow:0 4px 10px -4px rgba(0,0,0,.6)}
+.kl[data-b=q] .qb,.kl[data-b=t] .qb{display:block}
+.kl[data-b=t] .qb{background:#fff}
+
+.k3d .kl{padding:.3em .75em .36em;background:rgba(9,15,27,.86)}
+.k3d .kl .n{font-size:.92em}
+.k3d .kl .s{font-size:.95em}
