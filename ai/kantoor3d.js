@@ -244,6 +244,41 @@ function drawScreen(k,x,t,on){x.fillStyle=on?'#10244f':'#0a1220';x.fillRect(0,0,
 
 /* ---------- poppetjes ---------- */
 const PANTS={sam:'#1b2436',ada:'#2b3a55',otto:'#3a3f4b',max:'#27364f',coco:'#3b2f4a',wes:'#2a3d57',zoe:'#1f2a3f',gijs:'#4a3a2e',vera:'#232c3d',abel:'#2d3b52',rosa:'#2a2f45',pim:'#34425c',hielke:'#1a2233'};
+/* hoofd: een zachte vorm met volle wangen, en een gezicht dat erop getekend is (grote ogen, wenkbrauwen, lach) */
+const HPTS=new THREE.SplineCurve([[0,-.236],[.1,-.228],[.175,-.185],[.222,-.115],[.24,-.03],[.236,.06],[.212,.145],[.16,.2],[.09,.236],[0,.245]].map(p=>new THREE.Vector2(p[0],p[1]))).getSpacedPoints(30);
+HPTS[0].x=0;HPTS[30].x=0;
+const HEADGEO=(()=>{const g=new THREE.LatheGeometry(HPTS,44);g.rotateY(Math.PI);g.scale(1,1,.95);return g})();
+const hAt=y=>{for(let i=1;i<=30;i++)if(HPTS[i].y>=y){const a=HPTS[i-1],b=HPTS[i],f=(y-a.y)/(b.y-a.y||1);return{v:(i-1+f)/30,r:a.x+(b.x-a.x)*f}}return{v:1,r:.01}};
+const HARC=(()=>{let l=0;for(let i=1;i<=30;i++)l+=HPTS[i].distanceTo(HPTS[i-1]);return l})();
+const FEM=['ada','coco','zoe','vera','rosa'],IRIS={sam:'#5b3a22',ada:'#3a2616',otto:'#5d7a8c',max:'#4a3320',coco:'#3f6b4a',wes:'#2e1f14',zoe:'#3f77b5',gijs:'#6b4a2a',vera:'#3a2616',abel:'#4f86a8',rosa:'#4a2f1c',pim:'#5b3a22',hielke:'#3f74b8'};
+function faceTex(k){const t=T[k],o=canvasTex(1024,512),x=o.x,sk=t.skin,hc=t.hair,fem=FEM.includes(k),SV=512/HARC;
+ const Y=y=>(1-hAt(y).v)*512,SX=y=>1024/(6.2832*hAt(y).r),X=(px,y)=>512+px*SX(y);
+ x.fillStyle=sk;x.fillRect(0,0,1024,512);
+ /* zachte schaduw onder de kin en rond de oogkassen */
+ {const g=x.createLinearGradient(0,Y(-.12),0,Y(-.236));g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(90,40,20,.2)');x.fillStyle=g;x.fillRect(0,Y(-.12),1024,512)}
+ [-1,1].forEach(s=>{const cx=X(s*.128,-.065),cy=Y(-.065),g=x.createRadialGradient(cx,cy,0,cx,cy,40);g.addColorStop(0,'rgba(238,105,125,.5)');g.addColorStop(1,'rgba(238,105,125,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,34,40,0,0,7);x.fill()});
+ const ey=.012,ew=.038*SX(ey),eh=.05*SV,lash=k==='otto'?'#5a5f69':'#241812';
+ [-1,1].forEach(s=>{const cx=X(s*.082,ey),cy=Y(ey),ix=cx-s*ew*.06,iy=cy+eh*.1;
+  x.fillStyle='rgba(120,70,50,.16)';x.beginPath();x.ellipse(cx,cy-eh*.1,ew*1.22,eh*1.28,0,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.ellipse(cx,cy,ew,eh,0,0,7);x.fill();
+  x.save();x.beginPath();x.ellipse(cx,cy,ew,eh,0,0,7);x.clip();
+  const g=x.createRadialGradient(ix,iy,2,ix,iy,eh*.74);g.addColorStop(0,shade(IRIS[k],1.5));g.addColorStop(.7,IRIS[k]);g.addColorStop(1,shade(IRIS[k],.55));x.fillStyle=g;x.beginPath();x.ellipse(ix,iy,ew*.74,eh*.74,0,0,7);x.fill();
+  x.fillStyle='#120d0b';x.beginPath();x.ellipse(ix,iy,ew*.4,eh*.4,0,0,7);x.fill();
+  x.fillStyle='rgba(30,18,14,.22)';x.fillRect(cx-ew,cy-eh,ew*2,eh*.45);
+  x.fillStyle='#fff';x.beginPath();x.ellipse(ix-ew*.24,iy-eh*.3,ew*.22,eh*.2,0,0,7);x.fill();x.beginPath();x.ellipse(ix+ew*.26,iy+eh*.3,ew*.1,eh*.09,0,0,7);x.fill();x.restore();
+  x.strokeStyle=lash;x.lineCap='round';x.lineWidth=eh*.2;x.beginPath();x.ellipse(cx,cy,ew*1.02,eh*1.02,0,Math.PI*1.06,Math.PI*1.94);x.stroke();
+  if(fem){x.lineWidth=eh*.15;x.beginPath();x.moveTo(cx+s*ew*.9,cy-eh*.5);x.lineTo(cx+s*ew*1.4,cy-eh*.95);x.moveTo(cx+s*ew*.6,cy-eh*.82);x.lineTo(cx+s*ew*.95,cy-eh*1.25);x.stroke()}
+  x.strokeStyle='rgba(120,70,50,.35)';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,ew,eh,0,Math.PI*.15,Math.PI*.85);x.stroke();
+  x.strokeStyle=shade(hc,.72);x.lineWidth=eh*(fem?.2:.28);x.beginPath();const by=cy-eh*1.72;x.moveTo(cx-s*ew*.85,by-eh*.12);x.quadraticCurveTo(cx+s*ew*.2,by-eh*.42,cx+s*ew*1.12,by+eh*.22);x.stroke()});
+ {const nx=X(0,-.052),ny=Y(-.052);x.strokeStyle=shade(sk,.74);x.lineWidth=4.5;x.lineCap='round';x.beginPath();x.moveTo(nx-8,ny-3);x.quadraticCurveTo(nx,ny+9,nx+8,ny-3);x.stroke();x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.ellipse(nx,ny-16,5,9,0,0,7);x.fill()}
+ {const my=-.112,mx=X(0,my),yy=Y(my),mw=.07*SX(my);
+  x.fillStyle='#7c2c30';x.beginPath();x.moveTo(mx-mw,yy-6);x.quadraticCurveTo(mx,yy+mw*1.05,mx+mw,yy-6);x.quadraticCurveTo(mx,yy+mw*.12,mx-mw,yy-6);x.fill();
+  x.save();x.clip();x.fillStyle='#fff';x.fillRect(mx-mw,yy-10,mw*2,mw*.36);x.fillStyle='#e8727d';x.beginPath();x.ellipse(mx,yy+mw*.62,mw*.5,mw*.3,0,0,7);x.fill();x.restore();
+  x.strokeStyle='#6a2428';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(mx-mw*1.06,yy-8);x.quadraticCurveTo(mx,yy+mw*.14,mx+mw*1.06,yy-8);x.stroke();
+  [-1,1].forEach(s=>{x.beginPath();x.moveTo(mx+s*mw*1.06,yy-8);x.quadraticCurveTo(mx+s*mw*1.2,yy-10,mx+s*mw*1.16,yy-17);x.stroke()})}
+ if(k==='zoe'||k==='coco')for(let i=0;i<14;i++){x.fillStyle='rgba(150,80,50,.45)';x.beginPath();x.arc(X(((i*37)%13-6)*.014,-.04),Y(-.035-((i*17)%5)*.009),2.6,0,7);x.fill()}
+ if(k==='hielke')for(let i=0;i<420;i++){const px=(rndS()-.5)*.34,py=-.07-rndS()*.15;if(Math.abs(px)<.075&&py>-.13)continue;x.fillStyle='rgba(58,42,31,.5)';x.fillRect(X(px,py),Y(py),2.4,2.4)}
+ o.t.needsUpdate=true;return o.t}
 const SHORT=['vera','rosa','max'],HOOD=['wes','abel'],COLLAR=['ada','pim','hielke','max','coco','zoe'],DARKSHOE=['sam','otto','hielke','coco'];
 const TORSO=new THREE.LatheGeometry([[0,-.03],[.14,-.03],[.168,.04],[.16,.17],[.166,.29],[.188,.39],[.186,.455],[.13,.5],[.066,.53],[0,.535]].map(p=>new THREE.Vector2(p[0],p[1])),24);
 /* een poppetje met heupen, knieën, schouders en ellebogen, zodat zitten, typen en lopen er natuurlijk uitzien */
@@ -262,20 +297,18 @@ function buildChar(k){const t=T[k],me=k==='hielke',sk=t.skin,sd=shade(sk,.86),sh
  if(k==='otto')mk(box(.06,.36,.02),'#dfe5ee',0,.27,.12,spine);
  if(k==='gijs'||k==='coco')mk(new THREE.TorusGeometry(.082,.03,8,22),shade(sh,1.2),0,.5,.004,spine,cloth).rotation.x=Math.PI/2;
  mk(cyl(.052,.06,.1,14),sd,0,.57,0,spine,{roughness:.7});
- const arm=s=>{const up=new THREE.Group();up.position.set(s*.218,.44,0);spine.add(up);mk(cap(.056,.16),sh,0,-.13,0,up,cloth);
-  const el=new THREE.Group();el.position.set(0,-.27,0);up.add(el);mk(cap(.047,.16),SHORT.includes(k)?sk:shade(sh,.95),0,-.12,0,el,SHORT.includes(k)?{roughness:.7}:cloth);
-  mk(sph(.058,14,10),sk,0,-.275,0,el,{roughness:.7}).scale.set(.82,1.05,.62);return{up,el}};
+ const arm=s=>{const up=new THREE.Group();up.position.set(s*.2,.445,0);spine.add(up);mk(sph(.064,14,10),sh,0,0,0,up,cloth);mk(cap(.058,.15),sh,0,-.13,0,up,cloth);
+  const el=new THREE.Group();el.position.set(0,-.27,0);up.add(el);mk(sph(.058,12,10),SHORT.includes(k)?sk:sh,0,0,0,el,SHORT.includes(k)?{roughness:.7}:cloth);mk(cap(.052,.15),SHORT.includes(k)?sk:sh,0,-.12,0,el,SHORT.includes(k)?{roughness:.7}:cloth);
+  mk(sph(.062,14,10),sk,0,-.275,0,el,{roughness:.65}).scale.set(.85,1.05,.7);mk(sph(.026,10,8),sk,s*-.04,-.26,.03,el,{roughness:.65});return{up,el}};
  const aN=arm(-1),aP=arm(1);
  const head=new THREE.Group();head.position.set(0,.85,0);head.scale.setScalar(1.02);spine.add(head);
- mk(sph(.235,28,20),sk,0,0,0,head,{roughness:.7}).scale.set(1,1.07,1);
- [-1,1].forEach(s=>mk(sph(.05,10,8),sd,s*.232,-.01,0,head));
- [-1,1].forEach(s=>{const b=mk(new THREE.CircleGeometry(.05,16),'#f2788f',s*.145,-.06,.184,head,{transparent:true,opacity:.42,roughness:1});b.rotation.y=s*.62;b.castShadow=false});
- const eyes=[-1,1].map(s=>{const e=mk(sph(.036,16,12),me?'#24344f':'#1f1612',s*.088,.012,.21,head,{roughness:.1});e.scale.set(1,1.3,.62);mk(sph(.013,8,6),'#fff',s*.088+.012,.038,.234,head,{roughness:.2});return e});
- [-1,1].forEach(s=>{mk(box(.058,.012,.012),shade(hc,.75),s*.088,.098,.212,head).rotation.z=s*.12});
- mk(sph(.015,10,8),shade(sk,.92),0,-.03,.237,head);
- const mouth=mk(new THREE.TorusGeometry(me?.07:.06,.013,8,18,Math.PI),'#a04a44',0,-.06,.208,head);mouth.rotation.set(-.2,0,Math.PI);
+ {const hm=mesh(HEADGEO,new THREE.MeshStandardMaterial({map:faceTex(k),roughness:.62}),0,0,0,head);hm.userData.k=k}
+ [-1,1].forEach(s=>{mk(sph(.052,12,10),sd,s*.236,-.02,-.01,head,{roughness:.7}).scale.set(.55,1,.8)});
+ mk(sph(.026,12,10),sk,0,-.047,.224,head,{roughness:.62}).scale.set(1,.85,.9);
+ /* oogleden: alleen zichtbaar tijdens het knipperen */
+ const eyes=[-1,1].map(s=>{const e=mk(sph(.052,14,10),sk,s*.082,.014,.196,head,{roughness:.62});e.scale.set(1,.001,.5);return e});
  const Hr=(ge,x,y,z,sx=1,sy=1,sz=1,c=hc,o)=>{const m=mk(ge,c,x,y,z,head,Object.assign({roughness:.95},o));m.scale.set(sx,sy,sz);return m};
- const capG=(th,st=0)=>new THREE.SphereGeometry(.252,24,14,0,Math.PI*2,st,th),top=(th,rx=-.45,c=hc)=>{const m=Hr(capG(th),0,.012,-.004,1,1.06,1,c);m.rotation.x=rx;return m};
+ const capG=(th,st=0)=>new THREE.SphereGeometry(.262,28,16,0,Math.PI*2,st,th),top=(th,rx=-.45,c=hc)=>{const m=Hr(capG(th),0,.012,-.004,1,1.06,1,c);m.rotation.x=rx;return m};
  const curls=(extra)=>{for(let i=0;i<13;i++){const ph=i*2.4,th=.25+(i%4)*.3,x=.2*Math.sin(th)*Math.cos(ph),y=.21*Math.cos(th),z=.2*Math.sin(th)*Math.sin(ph);if(z>.11&&y<.15)continue;Hr(sph(.085,10,8),x,y+.05,z)}(extra||[]).forEach(p=>Hr(sph(.085,10,8),...p))};
  switch(t.hs){
   case'side':top(1.34,-.5);Hr(sph(.09,12,8),.07,.17,.15,1.6,.5,.9);break;
@@ -339,9 +372,11 @@ function step(dt){ALL.forEach(k=>{const c=C[k],s=c.q[0];if(!s){c.walk=false;retu
  const dx=s.go[0]-c.pos[0],dy=s.go[1]-c.pos[1],dist=Math.hypot(dx,dy),st=2.7*dt;
  if(dist<=st){c.pos=s.go.slice();c.q.shift()}else{c.pos[0]+=dx/dist*st;c.pos[1]+=dy/dist*st;c.face=Math.atan2(dx,dy)}
  c.walk=!!(c.q[0]&&c.q[0].go);place(c)})}
+/* bij het openen staat of zit iedereen al op zijn plek: niemand loopt dan */
+let snap=true;
 function walk(c,to,then,keep){
  if(!keep)c.q=c.q.filter((s,i)=>i===0&&s.go);
- if(reduce||!visible||!c.placed){c.pos=to.slice();c.q=[];c.placed=true;c.walk=false;bubble(c,'');then&&then();place(c);return}
+ if(snap||reduce||!visible||!c.placed){c.pos=to.slice();c.q=[];c.placed=true;c.walk=false;bubble(c,'');then&&then();place(c);return}
  c.q.push({fn:()=>{c.pose='stand';hold(c);bubble(c,'');c.q.splice(0,0,...route(c,to),{fn:()=>{then&&then()}})}});kick()}
 
 /* ---------- toestanden ---------- */
@@ -371,7 +406,9 @@ function apply(target,opts={}){
   if(t&&t.k==='vraag'){if(c.mode!=='ask')goAsk(c);return}
   if(t){const task=(LABEL[k]||{})[t.k];if(!task)return;c.grp=t.grp||null;
    if(c.mode!=='work'){const go=()=>goWork(c,task,meet&&starters.includes(k)?MEET[starters.indexOf(k)%4]:null);
-    if(opts.fly&&c.placed&&!reduce&&visible&&founder!=='away')fly(c,go,starters.indexOf(k)*350);else go()}
+    const i=Math.max(0,starters.indexOf(k));
+    if(snap)go();else if(opts.fly&&c.placed&&!reduce&&visible&&founder!=='away')fly(c,go,i*2400);
+    else if(i>0&&visible&&!reduce)setTimeout(()=>{if(base.target&&base.target[k]&&C[k].mode!=='work')go()},i*2400);else go()}
    else if(c.task!==task){c.task=task;setLabel(c,task,'work')}}
   else if(c.mode==='ask')backThenIdle(c);
   else if(c.mode!=='idle')goIdle(c)});
@@ -384,7 +421,7 @@ function setFounder(s){const c=C.hielke,was=founder;founder=s;const seat=s==='on
  setLabel(c,s==='online'?'Geeft opdrachten':s==='onair'?'Live op SLAM!':'Even niet online',s==='online'?'work':s==='onair'?'air':'off');
  if(Math.hypot(c.pos[0]-seat[0],c.pos[1]-seat[1])<.05){off();sit();return}
  off();
- if(reduce||!visible||was===null||was==='away'){c.pos=seat.slice();c.q=[];c.placed=true;sit();place(c);return}
+ if(snap||reduce||!visible||was===null||was==='away'){c.pos=seat.slice();c.q=[];c.placed=true;sit();place(c);return}
  c.q=[{fn:()=>{c.pose='stand';c.m.hp.visible=false}},{go:[4.5,c.pos[1]]},{go:[4.5,seat[1]]},{go:seat.slice()},{fn:sit}];kick()}
 
 /* ---------- tijd, pauzes en licht ---------- */
@@ -438,8 +475,8 @@ function simTick(){if(!sim||demo||document.hidden||!visible)return;const t=Date.
  Object.keys(sim.t).forEach(k=>{const o=sim.t[k];if(t<o.end)return;ch=true;if(o.k==='vraag')sim.t[k]={...o.back,end:t+4e4+Math.random()*5e4};else{(done[k]=done[k]||[]).unshift([Math.floor(t/1000),o.k]);delete sim.t[k]}});
  if(ch)simPush();
  if(t>sim.next){sim.next=t+34000+Math.random()*18000;simEvent()}}
-function simStart(){if(sim)return;const t=Date.now();sim={t:{},next:t+9000};
- KEYS.slice().sort(()=>Math.random()-.5).slice(0,brk==='borrel'?0:brk==='lunch'?2:5).forEach(k=>sim.t[k]={k:rnd(SOLO[k]),end:t+4e4+Math.random()*1e5});sim.timer=setInterval(simTick,4000)}
+function simStart(){if(sim)return;const t=Date.now();sim={t:{},next:t+26000};
+ KEYS.slice().sort(()=>Math.random()-.5).slice(0,brk==='borrel'?0:brk==='lunch'?2:7).forEach(k=>sim.t[k]={k:rnd(SOLO[k]),end:t+4e4+Math.random()*1e5});sim.timer=setInterval(simTick,4000)}
 function simStop(){if(!sim)return;clearInterval(sim.timer);sim=null}
 
 /* ---------- live feed ---------- */
@@ -452,7 +489,7 @@ try{const es=new EventSource('https://ntfy.sh/hb-kantoor-3a5815bd6ed10ab7/sse');
   if(j&&j.t&&(!pushed||j.t>=pushed.t)){pushed=j;refresh(j)}}catch(x){}}}catch(x){}
 const TOON=(QS.get('toon')||'').split(',').map(x=>x.split(':')).filter(x=>LABEL[x[0]]&&LABEL[x[0]][x[1]]);
 async function refresh(given){
- if(TOON.length){const t={};TOON.forEach(([k,v])=>t[k]={k:v,grp:'toon'});base={target:t,f:1};demo=demo||'toon';setFounder(founderNow(1));apply(t);setBadge();return}
+ if(TOON.length){const t={};TOON.forEach(([k,v])=>t[k]={k:v,grp:'toon'});base={target:t,f:1};demo=demo||'toon';setFounder(founderNow(1));apply(t);snap=false;setBadge();return}
  let j=given||await load();const now=Date.now()/1000;let target,f;
  if(pushed&&(!j||pushed.t>j.t))j=pushed;
  hist=(j&&j.h)||{};if(cardKey)showCard(cardKey);
@@ -460,10 +497,10 @@ async function refresh(given){
   events=(j.ev||[]).filter(e=>LABEL[e[1]]&&LABEL[e[1]][e[2]]).map(e=>{const t=new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',hour:'2-digit',minute:'2-digit'}).format(new Date(e[0]*1000));
    return e[2]==='vraag'?(e[3]?`${t} ${T[e[1]].name} loopt met een vraag naar Hielke`:`${t} ${T[e[1]].name} heeft antwoord en gaat verder`):`${t} ${T[e[1]].name} ${e[3]?'begint':'is klaar'}: ${LABEL[e[1]][e[2]].toLowerCase()}`})}
  else{baseSrc='sim';events=[];simStart();base={target:simTarget()};if(demo)return;
-  setFounder(founderNow());apply(base.target,{meet:!first});first=false;setBadge();return}
+  setFounder(founderNow());apply(base.target,{meet:!first});snap=false;first=false;setBadge();return}
  base={target,f};if(demo)return;
  const tele=Object.values(target).some(t=>t.src==='telegram');
- setFounder(founderNow(tele?1:f));apply(target,{fly:!first&&tele,meet:!first});first=false;setBadge()}
+ setFounder(founderNow(tele?1:f));apply(target,{fly:!first&&tele,meet:!first});snap=false;first=false;setBadge()}
 
 /* ---------- voorbeeldopdrachten ---------- */
 const DEMOS={mail:{ask:'ada',say:'Stel een mail op',t:{coco:{k:'mail'},ada:{k:'mailklaar'}},end:'Coco schrijft de mail in mijn toon. Ada zet de mail klaar als concept. Versturen gebeurt pas na mijn ja.'},
@@ -551,8 +588,8 @@ function anim(c,t,dt){const m=c.m,k=Math.min(1,dt*10),ph=t*8.2+c.ph,sit=c.pose==
  m.lN.th.rotation.x=lerp(m.lN.th.rotation.x,tN,k);m.lP.th.rotation.x=lerp(m.lP.th.rotation.x,tP,k);m.lN.kn.rotation.x=lerp(m.lN.kn.rotation.x,kN,k);m.lP.kn.rotation.x=lerp(m.lP.kn.rotation.x,kP,k);
  m.aN.up.rotation.x=lerp(m.aN.up.rotation.x,uN[0],k);m.aN.up.rotation.z=lerp(m.aN.up.rotation.z,uN[1],k);m.aP.up.rotation.x=lerp(m.aP.up.rotation.x,uP[0],k);m.aP.up.rotation.z=lerp(m.aP.up.rotation.z,uP[1],k);
  m.aN.el.rotation.x=lerp(m.aN.el.rotation.x,eN,k);m.aP.el.rotation.x=lerp(m.aP.el.rotation.x,eP,k);
- m.head.rotation.y=lerp(m.head.rotation.y,hy,Math.min(1,dt*4));m.head.rotation.x=lerp(m.head.rotation.x,hx-lean*.8,k);
- const bl=(t*.23+c.ph*.37)%1>.965?.12:1;m.eyes.forEach(e=>e.scale.y=1.3*bl);
+ m.head.rotation.y=lerp(m.head.rotation.y,hy,Math.min(1,dt*4));m.head.rotation.x=lerp(m.head.rotation.x,hx-lean*.8,k);m.head.rotation.z=lerp(m.head.rotation.z,c.walk?0:Math.sin(t*.37+c.ph*2)*.07,Math.min(1,dt*3));m.spine.rotation.z=lerp(m.spine.rotation.z,c.walk?Math.sin(ph)*.05:sit?0:Math.sin(t*.6+c.ph)*.025,k);
+ const bl=(t*.23+c.ph*.37)%1>.965;m.eyes.forEach(e=>{e.scale.y=bl?1.25:.001;e.visible=bl});
  labelAt(c)}
 let scrT=0;
 function loop(now){const dt=Math.min(.1,(now-last)/1000||0),t=now/1000;last=now;
