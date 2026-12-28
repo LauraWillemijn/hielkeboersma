@@ -380,7 +380,10 @@ const spotVia=(c,spot)=>{const[x,y]=spot,d=DESK[c.k];
 function route(c,to){const a=spotVia(c,c.pos),b=spotVia(c,to).reverse(),pts=[...a,...b,to];
  return pts.filter((p,i)=>i===0||Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])>.05).map(p=>({go:p}))}
 let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,running=false,visible=false,last=0;
-function step(dt){ALL.forEach(k=>{const c=C[k],s=c.q[0];if(!s){c.walk=false;return}
+function step(dt){ALL.forEach(k=>{const c=C[k],s=c.q[0];if(!s){c.walk=false;
+  /* wie stilstaat op zijn vaste plek neemt daar altijd de juiste houding aan (zitten op de bank, niet erin staan) */
+  if(c.mode==='idle'&&k!=='hielke'){const[x,y,p,lx,ly]=idleSpot(k);if(c.pose!==p&&Math.hypot(c.pos[0]-x,c.pos[1]-y)<.12){c.idle=true;pose(c,p,[lx,ly])}}
+  return}
  if(s.fn){c.q.shift();try{s.fn()}catch(e){c.q=[]}return}
  if(s.wait!=null){c.walk=false;s.wait-=dt*1000;if(s.wait<=0)c.q.shift();return}
  const dx=s.go[0]-c.pos[0],dy=s.go[1]-c.pos[1],dist=Math.hypot(dx,dy),st=2.7*dt;
